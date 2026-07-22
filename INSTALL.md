@@ -95,23 +95,45 @@ Edit `~/.codex/config.json` (or the equivalent location Codex tells you):
 
 ### Claude Desktop
 
+> **Claude Desktop cannot connect to a remote HTTP MCP server directly** — its config only launches local commands, and a `{"url": ..., "headers": ...}` block will silently do nothing. It must go through the `mcp-remote` bridge, run via `npx`. This means **Node.js is a prerequisite**: check with `node --version` and, if missing, have the user install it from nodejs.org before continuing.
+>
+> Full illustrated walkthrough for end users: https://support.altrady.com/en/article/install-altradys-mcp-for-claude-desktop-k0rxv8/
+
 Edit the platform-specific config file:
 - macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
 - Windows: `%APPDATA%\Claude\claude_desktop_config.json`
 - Linux: `~/.config/Claude/claude_desktop_config.json`
 
+(The user can also open it from Claude Desktop: **Settings → Developer → Edit Config**.)
+
+Merge into any existing `mcpServers` object. **macOS / Linux:**
+
 ```json
 {
   "mcpServers": {
     "altrady": {
-      "url": "<URL>",
-      "headers": { "Authorization": "Bearer <TOKEN>" }
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "<URL>", "--header", "Authorization: Bearer <TOKEN>"]
     }
   }
 }
 ```
 
-Tell the user to restart Claude Desktop so the new server is picked up.
+**Windows** (must go through `cmd /c`, and the header must be passed via an env var — spaces in `--header` arguments break on Windows):
+
+```json
+{
+  "mcpServers": {
+    "altrady": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "mcp-remote", "<URL>", "--header", "Authorization:${AUTH_HEADER}"],
+      "env": { "AUTH_HEADER": "Bearer <TOKEN>" }
+    }
+  }
+}
+```
+
+Tell the user to fully quit and restart Claude Desktop (macOS: **Cmd+Q**; Windows: right-click the tray icon → Quit — closing the window is not enough). After restart, **Settings → Developer** should list `altrady` with status **running**. Remind them that Claude Desktop only connects to MCP servers at startup, so Altrady must be running *before* Claude Desktop is opened.
 
 ### Other MCP-capable assistants
 
@@ -120,6 +142,8 @@ Register the server using your assistant's native MCP configuration mechanism. T
 - **Transport:** HTTP (Streamable HTTP, not SSE)
 - **URL:** `<URL>` from the prompt
 - **Header:** `Authorization: Bearer <TOKEN>`
+
+If your host only supports **local/stdio MCP servers** (no remote URL + headers option), bridge through `mcp-remote` the same way as Claude Desktop above: command `npx`, args `["-y", "mcp-remote", "<URL>", "--header", "Authorization: Bearer <TOKEN>"]` (Node.js required).
 
 If you don't know how to register an MCP server in your environment, ask the user to do it manually and show them the URL and header above.
 
