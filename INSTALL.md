@@ -108,16 +108,20 @@ Edit the platform-specific config file:
 
 Merge into any existing `mcpServers` object. **macOS / Linux:**
 
+Claude Desktop launches this with a minimal PATH that does not include nvm, Homebrew, fnm, or Volta bin directories, so a bare `"command": "npx"` fails with `Failed to spawn process: No such file or directory`. Always use the absolute path: run `which npx` and paste its output as the command.
+
 ```json
 {
   "mcpServers": {
     "altrady": {
-      "command": "npx",
+      "command": "/absolute/path/from/which-npx",
       "args": ["-y", "mcp-remote", "<URL>", "--header", "Authorization: Bearer <TOKEN>"]
     }
   }
 }
 ```
+
+If the server still shows an error after restart, the bridge log is at `~/Library/Logs/Claude/mcp-server-altrady.log`. A `403 ... invalid token` line means the token in the config does not match the one in Altrady: re-copy the install prompt.
 
 **Windows** (must go through `cmd /c`, and the header must be passed via an env var — spaces in `--header` arguments break on Windows):
 
@@ -143,7 +147,7 @@ Register the server using your assistant's native MCP configuration mechanism. T
 - **URL:** `<URL>` from the prompt
 - **Header:** `Authorization: Bearer <TOKEN>`
 
-If your host only supports **local/stdio MCP servers** (no remote URL + headers option), bridge through `mcp-remote` the same way as Claude Desktop above: command `npx`, args `["-y", "mcp-remote", "<URL>", "--header", "Authorization: Bearer <TOKEN>"]` (Node.js required).
+If your host only supports **local/stdio MCP servers** (no remote URL + headers option), bridge through `mcp-remote` the same way as Claude Desktop above: command `npx` (absolute path from `which npx` if the host has a minimal PATH), args `["-y", "mcp-remote", "<URL>", "--header", "Authorization: Bearer <TOKEN>"]` (Node.js required).
 
 If you don't know how to register an MCP server in your environment, ask the user to do it manually and show them the URL and header above.
 
