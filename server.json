@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.altrady/altrady-mcp",
+  "name": "com.altrady/altrady",
   "title": "Altrady",
   "description": "Crypto trading on 19+ exchanges: scan markets, analyze charts, manage positions, bots and alerts.",
   "websiteUrl": "https://www.altrady.com/features/mcp",
