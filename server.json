@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.altrady/altrady-mcp",
+  "title": "Altrady",
+  "description": "Crypto trading on 19+ exchanges: scan markets, analyze charts, manage positions, bots and alerts.",
+  "websiteUrl": "https://www.altrady.com/features/mcp",
+  "repository": {
+    "url": "https://github.com/altrady/altrady-mcp",
+    "source": "github",
+    "id": "1244504891"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.altrady.com/mcp"
+    }
+  ]
+}
