@@ -9,11 +9,20 @@
     "source": "github",
     "id": "1244504891"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://app.altrady.com/mcp"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://www.altrady.com/assets/charts/apple-touch-icon-c8c4d790.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
     }
   ]
 }
